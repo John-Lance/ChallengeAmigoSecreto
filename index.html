@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amigo Secreto - Challenge ONE</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1 class="title">🎁 Amigo Secreto</h1>
+        <p class="subtitle">Challenge Oracle Next Education</p>
+      </div>
+
+      <div class="input-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="nomeAmigo"
+            placeholder="Digite o nome do seu amigo"
+            maxlength="50"
+          />
+          <button class="btn btn-primary" onclick="adicionarAmigo()">
+            ➕ Adicionar
+          </button>
+        </div>
+        <div id="errorMessage" class="error-message"></div>
+      </div>
+
+      <div class="lista-section">
+        <div class="contador-amigos">
+          <span id="contadorAmigos">0 amigos adicionados</span>
+        </div>
+        <h3 class="lista-title">Lista de Amigos</h3>
+        <div class="lista-container" id="listaAmigos">
+          <div class="lista-vazia" id="listaVazia">
+            Nenhum amigo adicionado ainda... 🤷‍♀️
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="btn btn-secondary"
+        onclick="sortearAmigo()"
+        id="botaoSortear"
+        disabled
+      >
+        🎯 Sortear Amigo Secreto
+      </button>
+
+      <div id="resultadoSorteio" class="resultado-section">
+        <h3 class="resultado-title">🎉 O amigo secreto sorteado foi:</h3>
+        <div class="resultado-nome" id="nomeResultado"></div>
+        <div>
+          <span class="confetti">🎊</span>
+          <span class="confetti">🎉</span>
+          <span class="confetti">🎊</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

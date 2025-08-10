@@ -1,0 +1,327 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #0f3460 0%, #e94560 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  padding: 40px;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 2.8em;
+  font-weight: 800;
+  color: #0f3460;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #0f3460, #e94560);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.input-section {
+  background: rgba(15, 52, 96, 0.05);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(15, 52, 96, 0.1);
+}
+
+.input-group {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+#nomeAmigo {
+  flex: 1;
+  min-width: 250px;
+  padding: 16px 20px;
+  font-size: 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  font-family: inherit;
+}
+
+#nomeAmigo:focus {
+  border-color: #0f3460;
+  box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+  transform: translateY(-2px);
+}
+
+#nomeAmigo::placeholder {
+  color: #999;
+}
+
+.btn {
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0f3460, #16537e);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(15, 52, 96, 0.3);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #e94560, #f27389);
+  color: white;
+  margin-top: 15px;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(233, 69, 96, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.lista-section {
+  margin-bottom: 30px;
+}
+
+.lista-title {
+  font-size: 1.5em;
+  color: #0f3460;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.lista-container {
+  background: rgba(15, 52, 96, 0.03);
+  border: 2px dashed rgba(15, 52, 96, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  min-height: 120px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.lista-vazia {
+  color: #999;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+}
+
+.amigo-item {
+  background: white;
+  padding: 15px 20px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border-left: 4px solid #0f3460;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.4s ease-out;
+  transition: transform 0.2s ease;
+}
+
+.amigo-item:hover {
+  transform: translateX(5px);
+}
+
+.amigo-nome {
+  font-weight: 600;
+  color: #333;
+}
+
+.amigo-numero {
+  background: rgba(15, 52, 96, 0.1);
+  color: #0f3460;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.resultado-section {
+  background: linear-gradient(135deg, #e94560, #f27389);
+  padding: 30px;
+  border-radius: 20px;
+  margin-top: 20px;
+  color: white;
+  box-shadow: 0 15px 30px rgba(233, 69, 96, 0.3);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.resultado-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.resultado-title {
+  font-size: 1.3em;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.resultado-nome {
+  font-size: 2.2em;
+  font-weight: 800;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.confetti {
+  font-size: 1.5em;
+  margin: 0 5px;
+  animation: bounce 1s infinite alternate;
+}
+
+.contador-amigos {
+  background: rgba(15, 52, 96, 0.1);
+  color: #0f3460;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  .title {
+    font-size: 2.2em;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  #nomeAmigo {
+    min-width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
+.error-message {
+  background: #ffebee;
+  border: 1px solid #f8bbd9;
+  color: #c62828;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin: 15px 0;
+  display: none;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
